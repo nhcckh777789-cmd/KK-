@@ -1,0 +1,216 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+canvas {
+    display: block;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border-radius: 12px;
+}
+#controls {
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.steering, .pedals {
+    display: flex;
+    gap: 15px;
+    padding: 0 30px;
+}
+
+#controls button {
+    width: 100px;
+    height: 85px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    background: rgba(30, 30, 30, 0.8);
+    border: 3px solid white;
+    border-radius: 15px;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+}
+
+#controls button[data-key="ArrowUp"] {
+    background: #229944;
+}
+
+#controls button[data-key="ArrowDown"] {
+    background: #dd3333;
+}
+
+#controls button:active {
+    transform: scale(0.95);
+    opacity: 0.7;
+}
+#controls button {
+    width: 120px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+#race-info {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 20px;
+    min-width: 130px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 101;
+}
+
+#rank {
+    font-size: 45px;
+    font-weight: bold;
+    color: gold;
+}
+
+#lap, #timer {
+    font-size: 20px;
+    margin-top: 10px;
+}
+#countdown {
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: gold;
+    font-size: 100px;
+    font-weight: bold;
+    text-shadow: 4px 4px 8px black;
+    z-index: 200;
+    pointer-events: none;
+}
+
+#restart {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    background: #2255cc;
+    color: white;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 201;
+}
+#minimap {
+    position: fixed;
+    top: 180px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid white;
+    border-radius: 15px;
+    z-index: 100;
+    pointer-events: none;
+}
+#drift-button {
+    position: fixed;
+    right: 30px;
+    bottom: 140px;
+    width: 120px;
+    height: 65px;
+    background: #ee9911;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: 3px solid white;
+    border-radius: 15px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    z-index: 200;
+}
+
+#drift-meter {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    z-index: 150;
+}
+
+#drift-track {
+    height: 15px;
+    background: #555;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#drift-bar {
+    width: 0%;
+    height: 100%;
+    background: #33bbff;
+}
+
+#turbo-message {
+    display: none;
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 65px;
+    font-weight: bold;
+    color: orange;
+    text-shadow: 3px 3px 6px black;
+    z-index: 200;
+    pointer-events: none;
+}
+#item-display {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 25px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 22px;
+    border: 2px solid white;
+    border-radius: 12px;
+    z-index: 200;
+}
+
+#item-button {
+    position: fixed;
+    right: 30px;
+    bottom: 225px;
+    width: 120px;
+    height: 65px;
+    background: #8844dd;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: 3px solid white;
+    border-radius: 15px;
+    cursor: pointer;
+    z-index: 200;
+}
